@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Pingüino - Escalera de Multiplicar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --water: #075985;
+            --accent: #fbbf24;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: radial-gradient(circle at center, #0c4a6e 0%, #082f49 100%);
+            color: white;
+            overflow: hidden;
+            margin: 0;
+            height: 100vh;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        /* Escalones de la escalera */
+        .stair-step {
+            width: 140px;
+            height: 28px;
+            background: linear-gradient(135deg, #ffffff 0%, #bae6fd 100%);
+            border-radius: 10px;
+            border: 2px solid white;
+            position: absolute;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+        }
+
+        .penguin-container {
+            width: 90px;
+            height: 90px;
+            position: absolute;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 50;
+        }
+
+        #answer-input {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0c4a6e;
+            border: 4px solid var(--accent);
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .table-chip {
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .table-chip.selected {
+            background: #fbbf24;
+            color: #0c4a6e;
+            border-color: #fbbf24;
+            transform: scale(1.05);
+            font-weight: bold;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            z-index: 100;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .footer a { color: #fbbf24; font-weight: bold; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        .rock-prize {
+            position: absolute;
+            filter: drop-shadow(0 0 20px #fbbf24);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Ocultar flechas del input number */
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+<style type="text/css">
+.grande { font-size: 60px; }
+</style>
+<script>
+// Escribir aqui el código Javascript
+</script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-1\/2{left:50%}.z-\[300\]{z-index:300}.z-\[400\]{z-index:400}.-mt-2{margin-top:-0.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-6{margin-top:1.5rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-20{height:5rem}.h-24{height:6rem}.h-8{height:2rem}.h-\[85vh\]{height:85vh}.h-screen{height:100vh}.w-1\/2{width:50%}.w-\[400px\]{width:400px}.w-full{width:100%}.w-px{width:1px}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}.cursor-not-allowed{cursor:not-allowed}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.gap-10{gap:2.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.rounded-3xl{border-radius:1.5rem}.rounded-\[30px\]{border-radius:30px}.rounded-\[40px\]{border-radius:40px}.rounded-\[50px\]{border-radius:50px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-slate-800\/20{background-color:rgb(30 41 59 / 0.2)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.p-10{padding:2.5rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-16{padding-left:4rem;padding-right:4rem}.px-8{padding-left:2rem;padding-right:2rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-2{padding-bottom:0.5rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-6xl{font-size:3.75rem;line-height:1}.text-8xl{font-size:6rem;line-height:1}.text-9xl{font-size:8rem;line-height:1}.text-\[10px\]{font-size:10px}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.tracking-tighter{letter-spacing:-0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-orange-400{--tw-text-opacity:1;color:rgb(251 146 60 / var(--tw-text-opacity, 1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-50{opacity:0.5}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_8px_0_\#065f46\]{--tw-shadow:0 8px 0 #065f46;--tw-shadow-colored:0 8px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-2xl{--tw-backdrop-blur:blur(40px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.active\:translate-y-2:active{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}}@media (min-width: 768px){.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:p-12{padding:3rem}.md\:text-left{text-align:left}}</style></head>
+<body>
+
+    <!-- Pantalla Inicial con Selección e Instrucciones -->
+    <div id="setup-screen" class="fixed inset-0 z-[300] bg-slate-900 overflow-y-auto flex items-center justify-center p-6">
+        <div class="glass-panel p-8 md:p-12 rounded-[40px] max-w-5xl w-full flex flex-col md:flex-row gap-10">
+            
+            <!-- Izquierda: Configuración -->
+            <div class="flex-1 text-center md:text-left">
+                <h1 class="text-4xl font-black mb-2">Misión Pingüino 🐧</h1>
+                <p class="text-sky-300 mb-6">Elige las tablas que quieres dominar hoy:</p>
+                
+                <div id="tables-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-4 gap-3 mb-8">
+                    <!-- Se generarán dinámicamente -->
+                </div>
+
+                <button onclick="startGame()" id="start-btn" disabled="" class="w-full bg-emerald-500 opacity-50 cursor-not-allowed text-white font-black px-8 py-5 rounded-3xl text-2xl transition-all shadow-[0_8px_0_#065f46]">
+                    ¡EMPEZAR MISIÓN!
+                </button>
+            </div>
+
+            <!-- Derecha: Instrucciones -->
+            <div class="flex-1 bg-white/5 rounded-3xl p-6 border border-white/10">
+                <h2 class="text-2xl font-bold mb-4 text-amber-400 border-b border-white/10 pb-2">📖 Instrucciones</h2>
+                <div class="space-y-4 text-slate-200">
+                    <div class="flex gap-4">
+                        <span class="text-3xl">🔢</span>
+                        <p><strong>Escribe el resultado</strong> de la multiplicación que veas en pantalla.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="text-3xl">🪜</span>
+                        <p>Por cada <strong>acierto</strong>, nuestro amigo subirá un escalón de la escalera de hielo.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="text-3xl">💎</span>
+                        <p>Llega a la cima para recoger la <strong>piedra mágica</strong> y completar tu nido.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <span class="text-3xl">⌨️</span>
+                        <p>Puedes usar el teclado numérico de pantalla o el físico de tu ordenador.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Juego -->
+    <main id="game-container" class="hidden flex h-screen w-full">
+        
+        <!-- Lado Izquierdo: Operaciones -->
+        <section class="w-1/2 flex flex-col items-center justify-center p-10 border-r border-white/5">
+            <div class="glass-panel w-full max-w-md p-10 rounded-[50px] text-center">
+                <div id="stats" class="flex justify-center gap-6 mb-8">
+                    <div class="text-center">
+                        <p class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Aciertos</p>
+                        <p id="hits" class="text-4xl font-black">0</p>
+                    </div>
+                    <div class="h-10 w-px bg-white/10"></div>
+                    <div class="text-center">
+                        <p class="text-[10px] font-bold text-orange-400 uppercase tracking-widest">Fallos</p>
+                        <p id="misses" class="text-4xl font-black">0</p>
+                    </div>
+                </div>
+
+                <h2 id="question-text" class="text-8xl font-black mb-8 text-white tracking-tighter">7 x 8</h2>
+                
+                <div class="relative mb-6">
+                    <input type="number" id="answer-input" placeholder="?" class="w-full h-24 text-6xl font-black text-center rounded-3xl shadow-inner" autocomplete="off">
+                </div>
+
+                <button onclick="checkAnswer()" class="w-full bg-amber-500 hover:bg-amber-400 h-20 rounded-3xl text-slate-900 font-black text-2xl flex items-center justify-center gap-3 transition-all active:translate-y-2">
+                    CONFIRMAR
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </button>
+                
+                <p id="feedback" class="mt-6 font-bold text-2xl h-8 opacity-0 transition-all"></p>
+            </div>
+        </section>
+
+        <!-- Lado Derecho: Escalera -->
+        <section class="w-1/2 relative bg-slate-800/20">
+            <div id="staircase-area" class="absolute left-1/2 -translate-x-1/2 bottom-0 w-[400px] h-[85vh]">
+                <!-- Piedra Premio -->
+                <div id="prize" class="rock-prize" style="top: 0; left: 160px;">
+                    <svg width="80" height="80" viewBox="0 0 100 100">
+                        <path d="M20 80 L50 15 L80 80 Z" fill="#fbbf24" stroke="#d97706" stroke-width="4"></path>
+                        <circle cx="50" cy="45" r="8" fill="white" opacity="0.6"></circle>
+                    </svg>
+                    <p class="text-xs font-bold text-amber-400 text-center -mt-2">META</p>
+                </div>
+
+                <div id="steps-container"></div>
+                
+                <div id="penguin" class="penguin-container">
+                    <svg viewBox="0 0 100 100">
+                        <ellipse cx="50" cy="55" rx="30" ry="40" fill="#1e293b"></ellipse>
+                        <ellipse cx="50" cy="60" rx="20" ry="30" fill="white"></ellipse>
+                        <circle cx="40" cy="35" r="4" fill="white"></circle><circle cx="40" cy="35" r="2" fill="black"></circle>
+                        <circle cx="60" cy="35" r="4" fill="white"></circle><circle cx="60" cy="35" r="2" fill="black"></circle>
+                        <path d="M45 45 L55 45 L50 55 Z" fill="#fbbf24"></path>
+                        <path d="M20 50 Q10 50 15 70" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"></path>
+                        <path d="M80 50 Q90 50 85 70" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"></path>
+                        <path d="M35 90 Q40 95 45 90" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"></path>
+                        <path d="M55 90 Q60 95 65 90" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"></path>
+                    </svg>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Victoria -->
+    <div id="win-modal" class="fixed inset-0 bg-slate-950/98 backdrop-blur-2xl z-[400] hidden flex items-center justify-center p-6 text-center">
+        <div>
+            <div class="text-9xl mb-8 animate-bounce">💎🐧✨</div>
+            <h2 class="text-6xl font-black mb-4">¡MISIÓN COMPLETADA!</h2>
+            <p class="text-sky-300 text-2xl mb-12">El pingüino ya tiene su piedra para el nido gracias a ti.</p>
+            <button onclick="location.reload()" class="bg-amber-500 text-slate-900 font-black px-16 py-6 rounded-[30px] text-3xl shadow-2xl hover:scale-105 transition-transform">
+                JUGAR OTRA VEZ
+            </button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        Creado con 💙 por 
+        <a href="https://blogsaverroes.juntadeandalucia.es/ellocodelamochila/" target="_blank">El loco de la mochila</a>
+    </footer>
+
+    <script>
+        const tablesGrid = document.getElementById('tables-grid');
+        const startBtn = document.getElementById('start-btn');
+        const stepsContainer = document.getElementById('steps-container');
+        const penguin = document.getElementById('penguin');
+        const questionText = document.getElementById('question-text');
+        const answerInput = document.getElementById('answer-input');
+        const feedback = document.getElementById('feedback');
+        const hitsEl = document.getElementById('hits');
+        const missesEl = document.getElementById('misses');
+        const gameContainer = document.getElementById('game-container');
+        
+        let selectedTables = [];
+        let currentStep = 0;
+        let totalSteps = 10;
+        let hits = 0;
+        let misses = 0;
+        let currentAnswer = 0;
+        let stairBlocks = [];
+
+        // Inicializar botones de tablas
+        for (let i = 0; i <= 10; i++) {
+            const btn = document.createElement('div');
+            btn.className = 'table-chip p-4 rounded-2xl bg-white/5 text-xl font-bold text-center';
+            btn.innerText = i;
+            btn.onclick = () => {
+                if (selectedTables.includes(i)) {
+                    selectedTables = selectedTables.filter(t => t !== i);
+                    btn.classList.remove('selected');
+                } else {
+                    selectedTables.push(i);
+                    btn.classList.add('selected');
+                }
+                startBtn.disabled = selectedTables.length === 0;
+                startBtn.classList.toggle('opacity-50', selectedTables.length === 0);
+                startBtn.classList.toggle('cursor-not-allowed', selectedTables.length === 0);
+            };
+            tablesGrid.appendChild(btn);
+        }
+
+        function startGame() {
+            document.getElementById('setup-screen').classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+            gameContainer.classList.add('flex');
+            generateStairs();
+            generateQuestion();
+            answerInput.focus();
+        }
+
+        function generateStairs() {
+            stepsContainer.innerHTML = '';
+            stairBlocks = [];
+            const areaHeight = document.getElementById('staircase-area').offsetHeight;
+            const stepSpacing = (areaHeight - 150) / totalSteps;
+            const startY = areaHeight - 80;
+
+            for (let i = 0; i <= totalSteps; i++) {
+                const step = document.createElement('div');
+                step.className = 'stair-step';
+                // Alternancia suave para el zigzag
+                const offsetX = (i % 2 === 0) ? 120 : 140;
+                const y = startY - (i * stepSpacing);
+                
+                step.style.left = `${offsetX}px`;
+                step.style.top = `${y}px`;
+                stepsContainer.appendChild(step);
+                stairBlocks.push({ x: offsetX, y: y });
+            }
+            updatePenguin();
+        }
+
+        function updatePenguin() {
+            const target = stairBlocks[currentStep];
+            penguin.style.left = `${target.x + 25}px`;
+            penguin.style.top = `${target.y - 85}px`;
+        }
+
+        function generateQuestion() {
+            const table = selectedTables[Math.floor(Math.random() * selectedTables.length)];
+            const multiplier = Math.floor(Math.random() * 11);
+            currentAnswer = table * multiplier;
+            questionText.innerText = `${table} x ${multiplier}`;
+            answerInput.value = '';
+            answerInput.focus();
+        }
+
+        function checkAnswer() {
+            const userVal = parseInt(answerInput.value);
+            if (isNaN(userVal)) return;
+
+            if (userVal === currentAnswer) {
+                hits++;
+                hitsEl.innerText = hits;
+                showFeedback("¡Excelente! +1 escalón", true);
+                currentStep++;
+                updatePenguin();
+                
+                if (currentStep >= totalSteps) {
+                    setTimeout(() => {
+                        document.getElementById('win-modal').classList.remove('hidden');
+                    }, 800);
+                } else {
+                    setTimeout(generateQuestion, 1000);
+                }
+            } else {
+                misses++;
+                missesEl.innerText = misses;
+                showFeedback("¡Casi! Inténtalo de nuevo", false);
+                answerInput.value = '';
+                answerInput.focus();
+                
+                // Efecto sacudida
+                penguin.style.transform = 'translateX(10px)';
+                setTimeout(() => penguin.style.transform = 'translateX(0)', 100);
+            }
+        }
+
+        function showFeedback(text, isCorrect) {
+            feedback.innerText = text;
+            feedback.className = `mt-6 font-bold text-2xl h-8 transition-all ${isCorrect ? 'text-emerald-400' : 'text-orange-400'}`;
+            feedback.style.opacity = '1';
+            setTimeout(() => feedback.style.opacity = '0', 2000);
+        }
+
+        answerInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') checkAnswer();
+        });
+
+        // Reajustar escalera si cambia el tamaño de la ventana
+        window.onresize = () => {
+            if (!gameContainer.classList.contains('hidden')) {
+                generateStairs();
+            }
+        };
+    </script>
+
+
+</body></html>
